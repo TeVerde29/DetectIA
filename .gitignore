@@ -14,6 +14,7 @@ __pycache__/
 *.pkl
 *.pth
 *.onnx
+datos/cache_datasets/
 
 # Archivos de sistema / IDE
 .DS_Store

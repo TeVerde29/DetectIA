@@ -61,9 +61,10 @@ Para soportar la comparativa simultánea de modelos y facilitar la incorporació
 
 ### 3.1. Estructura de Carpetas
 * **`modelos/svm/`**:
-  * `info.json`: Metadatos del modelo (id, nombre, familia lineal, exactitud 93.11%).
-  * `modelo_svm.joblib`: Clasificador `LinearSVC` serializado.
-  * `metricas_svm.json`: Detalle de aciertos (9.777), errores (723) e índices de error sobre el set de prueba.
+  * `info.json`: Metadatos del modelo (`SVM Lineal Mejorado`, familia `SVM Lineal SGD (50 épocas + Data Augmentation)`, exactitud `87.02%` en `datos_test.npz` y `89.03%` en validación multi-dataset).
+  * `modelo_svm.joblib`: Clasificador `SGDClassifier(loss='hinge')` serializado (~32 KB), entrenado durante **50 épocas** (mejor época #48) sobre **796,902 muestras** (398,451 únicas + Data Augmentation).
+  * `metricas_svm.json`: Detalle de aciertos (9.137), errores (1.363) e índices de error sobre el set de prueba (`datos_test.npz`), más métricas de validación multi-dataset.
+  * `digitos.py` y `digitos.ipynb`: Pipeline reproducible basado en el notebook original de clase, ampliado con descarga multi-dataset (`digitos.csv` + MNIST + QMNIST + EMNIST Digits + USPS), deduplicación SHA-256, Data Augmentation y entrenamiento por 50 épocas.
 * **`modelos/cnn/`**:
   * `info.json`: Metadatos de la Red Neuronal Artificial (familia MLP, exactitud 97.34%).
   * `modelo_cnn.joblib`: Clasificador `MLPClassifier` profundo serializado.
@@ -158,16 +159,17 @@ Ubicada en `Proyecto Feria/DetectIA/`, desarrollada en **Kotlin nativo** bajo An
 
 Evaluación científica sobre las 10.500 muestras de prueba desacopladas (`modelos/datos_test.npz`):
 
-| Característica / Parámetro | SVM Lineal (`LinearSVC`) | Red Neuronal Artificial (`MLPClassifier`) |
+| Característica / Parámetro | SVM Lineal Mejorado (`SGDClassifier hinge`, 50 épocas) | Red Neuronal Artificial (`MLPClassifier`) |
 | :--- | :--- | :--- |
-| **Exactitud Global (Test Accuracy)** | **93.11%** | **97.34%** |
-| **Aciertos en Prueba** | 9.777 de 10.500 muestras | 10.221 de 10.500 muestras |
-| **Errores en Prueba** | 723 de 10.500 muestras | 279 de 10.500 muestras |
-| **Tiempo de Entrenamiento** | 76.47 segundos | 29.61 segundos |
-| **Latencia Web (Inferencia batch)** | ~2.6 ms por muestra | ~0.003 ms por muestra |
+| **Exactitud Global (Test Accuracy)** | **87.02%** (`datos_test.npz`) / **89.03%** (val. multi-dataset) | **97.34%** |
+| **Aciertos en Prueba (`datos_test.npz`)** | 9.137 de 10.500 muestras | 10.221 de 10.500 muestras |
+| **Errores en Prueba (`datos_test.npz`)** | 1.363 de 10.500 muestras | 279 de 10.500 muestras |
+| **Datos de Entrenamiento** | 796.902 muestras (468.767 únicas + Data Augmentation) | 33.600 muestras (`digitos.csv`) |
+| **Tiempo de Entrenamiento** | 2.154,66 segundos (50 épocas en CPU) | 29.61 segundos |
+| **Latencia Web (Inferencia batch)** | <1 ms por muestra | ~0.003 ms por muestra |
 | **Latencia Móvil (Inferencia unitaria)** | **0.23 ms – 0.32 ms** | No requerida en móvil |
-| **Tamaño de Artefacto** | 268 KB (JSON de pesos) | 3.2 MB (Joblib binario) |
-| **Dependencia de Ejecución** | Kotlin estándar / Sin librerías | Python scikit-learn |
+| **Tamaño de Artefacto** | 32 KB (`modelo_svm.joblib`) / 268 KB (JSON móvil) | 3.2 MB (Joblib binario) |
+| **Dependencia de Ejecución** | Python scikit-learn / Kotlin estándar | Python scikit-learn |
 
 ---
 
@@ -186,6 +188,12 @@ Evaluación científica sobre las 10.500 muestras de prueba desacopladas (`model
 5. **Documentación Formal Completa**:
    * Regeneración de `README.md` bajo la skill `/generador-readme` cumpliendo las 17 secciones técnicas con capturas de pantalla reales (`img/`).
    * Actualización del presente `contexto.md` como fuente de verdad técnica del proyecto.
+6. **Renovación del Modelo SVM Lineal para Exposición**:
+   * Reemplazo del SVM antiguo (entrenado únicamente con 42.000 muestras de `digitos.csv`) por el nuevo pipeline en `modelos/svm/digitos.py` y `modelos/svm/digitos.ipynb`, manteniendo la estructura del notebook original de clase.
+   * Integración multi-dataset: `digitos.csv` (42k) + MNIST (70k) + QMNIST (120k) + EMNIST Digits (280k) + USPS (9.298) = **521.298 muestras brutas**, depuradas a **468.767 muestras únicas** mediante hash SHA-256 y sin fuga hacia `datos_test.npz`.
+   * **Portabilidad entre equipos (PC / Laptop) y Caché de Datasets**: Los archivos descargados en `datos/cache_datasets/` (especialmente `emnist-gzip.zip` de 535.73 MB, además de MNIST, QMNIST y USPS) están excluidos del repositorio mediante `.gitignore` por superar el límite de 100 MB de GitHub. Al clonar o abrir el proyecto en otro equipo (por ejemplo, una laptop), basta con ejecutar `python modelos/svm/digitos.py` (o las celdas iniciales de `modelos/svm/digitos.ipynb`) para que el sistema descargue y regenere automáticamente `datos/cache_datasets/` si no existe en disco.
+   * Implementación de **Data Augmentation** (rotación `±12°`, traslación `±2 px`, escala `0.90–1.10`) elevando el entrenamiento a **796.902 muestras**, entrenado durante **50 épocas** con `SGDClassifier(loss='hinge')` y conservación de los pesos de la mejor época (#48).
+   * Eliminación de artefactos y scripts SVM obsoletos (`artefactos_detectia_Rapido/`, `modeloDigitosLinear.py`, `modeloDigitosRbf.py`, `DetectIA_Fase1_Colab_Rapido.ipynb`) y regeneración de curvas y matriz de confusión en `img/`.
 
 ---
 
@@ -197,6 +205,6 @@ Evaluación científica sobre las 10.500 muestras de prueba desacopladas (`model
 
 ---
 
-*Última actualización: 19 de noviembre de 2026.*  
+*Última actualización: 13 de diciembre de 2026.*  
 *Autor: **Té Verde** (`@TeVerde29`)*  
 *Repositorio: `DetectIA`.*
