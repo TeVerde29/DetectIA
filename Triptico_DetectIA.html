@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Tríptico Minimalista - DetectIA</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  :root {
+    --dark: #181e25;
+    --dark-soft: #232b35;
+    --accent: #0d9488;
+    --accent-light: #2dd4bf;
+    --accent-pale: #f0fdfa;
+    --ink: #0f172a;
+    --text: #334155;
+    --muted: #64748b;
+    --line: #e2e8f0;
+  }
+  body {
+    font-family: 'Segoe UI', 'Inter', Arial, sans-serif;
+    background: #f1f5f9;
+    color: var(--text);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .sheet {
+    width: 297mm;
+    height: 210mm;
+    background: #ffffff;
+    display: grid;
+    grid-template-columns: 99mm 99mm 99mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+  .sheet:last-child {
+    page-break-after: auto;
+  }
+
+  .panel {
+    width: 99mm;
+    height: 210mm;
+    padding: 12mm 9mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    border-right: 1px dashed rgba(148, 163, 184, 0.35);
+    z-index: 1;
+  }
+  .panel:last-child {
+    border-right: none;
+  }
+
+  .panel-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Minimalist typography */
+  .eyebrow {
+    font-size: 7.2pt;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.8mm;
+  }
+  .h2-min {
+    font-size: 11.5pt;
+    font-weight: 800;
+    color: var(--ink);
+    padding-bottom: 2.2mm;
+    margin-bottom: 3.5mm;
+    border-bottom: 1.5px solid var(--dark);
+    letter-spacing: -0.2px;
+  }
+  .h2-min span {
+    color: var(--accent);
+  }
+  .h3-min {
+    font-size: 9pt;
+    font-weight: 700;
+    color: var(--accent);
+    margin-top: 3mm;
+    margin-bottom: 1.5mm;
+  }
+  .p-min {
+    font-size: 8.4pt;
+    line-height: 1.48;
+    color: var(--text);
+    text-align: justify;
+    margin-bottom: 2.8mm;
+  }
+
+  code {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 7.8pt;
+    background: rgba(13, 148, 136, 0.08);
+    color: #0f766e;
+    padding: 0.3mm 1mm;
+    border-radius: 2px;
+  }
+
+  .list-min {
+    list-style: none;
+    font-size: 8.3pt;
+    line-height: 1.46;
+    color: var(--text);
+    margin-bottom: 3mm;
+  }
+  .list-min li {
+    margin-bottom: 2.2mm;
+    padding-left: 4.5mm;
+    position: relative;
+  }
+  .list-min li::before {
+    content: "";
+    width: 1.8mm;
+    height: 1.8mm;
+    background: var(--accent);
+    position: absolute;
+    left: 0;
+    top: 1.8mm;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  /* Minimalist step block */
+  .step-item {
+    display: flex;
+    gap: 3mm;
+    margin-bottom: 3mm;
+    align-items: flex-start;
+  }
+  .step-idx {
+    font-size: 8pt;
+    font-weight: 800;
+    color: var(--accent);
+    min-width: 5.5mm;
+    padding-top: 0.3mm;
+  }
+  .step-txt {
+    font-size: 8.3pt;
+    line-height: 1.44;
+    color: var(--text);
+  }
+
+  /* Subtle table */
+  table.min-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.9pt;
+    margin-bottom: 4mm;
+  }
+  table.min-tbl th {
+    text-align: left;
+    font-weight: 700;
+    color: var(--ink);
+    border-bottom: 1.5px solid var(--accent);
+    padding: 1.7mm 1mm;
+    font-size: 7.6pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  table.min-tbl td {
+    padding: 1.7mm 1mm;
+    border-bottom: 1px solid #f1f5f9;
+    color: var(--text);
+  }
+
+  /* Soft callout */
+  .note-box {
+    position: relative;
+    z-index: 2;
+    background: var(--accent-pale);
+    border-left: 2.5px solid var(--accent);
+    padding: 2.8mm 3.5mm;
+    font-size: 8pt;
+    line-height: 1.44;
+    color: var(--ink);
+  }
+
+  /* ==================== DECORATIVE GEOMETRY (MINIMALIST) ==================== */
+  /* Top-right subtle diagonal corner for Panel 5 */
+  .geo-corner-tr {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 24mm;
+    height: 18mm;
+    background: var(--accent);
+    clip-path: polygon(100% 0, 0 0, 100% 100%);
+    z-index: 0;
+  }
+  .geo-corner-tr-dark {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 12mm;
+    height: 9mm;
+    background: var(--dark);
+    clip-path: polygon(100% 0, 0 0, 100% 100%);
+    z-index: 1;
+  }
+
+  /* ==================== PANEL 6: CONTRAPORTADA CON BANDA DIAGONAL ==================== */
+  .panel-back {
+    padding: 0;
+    background: #ffffff;
+  }
+  .back-top {
+    padding: 12mm 9mm 4mm;
+    position: relative;
+    z-index: 2;
+  }
+  .back-band {
+    background: var(--accent);
+    color: #ffffff;
+    padding: 10mm 9mm 11mm;
+    position: relative;
+    z-index: 2;
+    clip-path: polygon(0 6mm, 100% 0, 100% calc(100% - 6mm), 0 100%);
+    margin: 2mm 0;
+  }
+  .back-band .h3-min {
+    color: #ffffff;
+    margin-top: 0;
+    font-size: 9.5pt;
+    letter-spacing: 0.2px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    padding-bottom: 1.5mm;
+    margin-bottom: 2.5mm;
+  }
+  .back-band .p-min {
+    color: #f0fdfa;
+    margin-bottom: 0;
+    font-size: 8.2pt;
+    line-height: 1.46;
+  }
+  .back-bottom {
+    padding: 3mm 9mm 11mm;
+    position: relative;
+    z-index: 2;
+  }
+  .team-min {
+    margin-bottom: 3.5mm;
+    font-size: 8pt;
+    line-height: 1.48;
+    color: var(--ink);
+  }
+  .team-label {
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1mm;
+  }
+  .foot-min {
+    border-top: 1.5px solid var(--dark);
+    padding-top: 3mm;
+    font-size: 7.8pt;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .foot-min strong {
+    color: var(--ink);
+    font-size: 8.3pt;
+  }
+
+  /* ==================== PANEL 1: PORTADA ESTILO REFERENCIA MINIMALISTA ==================== */
+  .panel-cover {
+    padding: 0;
+    background: #ffffff;
+    justify-content: space-between;
+  }
+  .cover-upper {
+    height: 112mm;
+    padding: 11mm 9mm 8mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .cover-inst {
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: var(--muted);
+    line-height: 1.45;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 3.5mm;
+    width: 100%;
+  }
+  .cover-logo-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cover-logo {
+    width: 28mm;
+    height: 28mm;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* Diagonal dark base with accent triangle */
+  .cover-lower-wrap {
+    position: relative;
+    height: 104mm;
+    margin-top: -6mm;
+    z-index: 1;
+  }
+  .cover-accent-wedge {
+    position: absolute;
+    top: -8mm;
+    left: 0;
+    width: 22mm;
+    height: 24mm;
+    background: var(--accent);
+    clip-path: polygon(0 0, 100% 55%, 0 100%);
+    z-index: 3;
+  }
+  .cover-lower {
+    height: 100%;
+    background: var(--dark);
+    color: #ffffff;
+    clip-path: polygon(0 0, 100% 18mm, 100% 100%, 0 100%);
+    padding: 20mm 9mm 11mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+  }
+  .cover-title {
+    font-size: 26pt;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.6px;
+    line-height: 1.05;
+    margin-bottom: 3.5mm;
+  }
+  .cover-title span {
+    color: var(--accent-light);
+  }
+  .cover-rule {
+    width: 14mm;
+    height: 2.5px;
+    background: var(--accent);
+    margin-bottom: 4.5mm;
+  }
+  .cover-sub {
+    font-size: 9pt;
+    font-weight: 400;
+    color: #cbd5e1;
+    line-height: 1.5;
+  }
+  .cover-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: 3.5mm;
+    font-size: 7.4pt;
+    font-weight: 700;
+    color: var(--accent-light);
+    letter-spacing: 0.9px;
+  }
+
+  /* ==================== PANEL 2: INTERIOR IZQUIERDA ==================== */
+  .geo-corner-bl {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 18mm;
+    height: 12mm;
+    background: var(--dark);
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+    opacity: 0.08;
+    z-index: 0;
+  }
+
+  /* ==================== PANEL 3: INTERIOR CENTRO OSCURO (HEXÁGONOS) ==================== */
+  .panel-dark {
+    background: var(--dark);
+    color: #f8fafc;
+  }
+  .panel-dark .eyebrow {
+    color: var(--accent-light);
+  }
+  .panel-dark .h2-min {
+    color: #ffffff;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.16);
+  }
+  .panel-dark .h2-min span {
+    color: var(--accent-light);
+  }
+  .hex-step {
+    display: flex;
+    gap: 3.5mm;
+    margin-bottom: 4.2mm;
+    align-items: flex-start;
+  }
+  .hex-badge {
+    width: 8.5mm;
+    height: 9.5mm;
+    min-width: 8.5mm;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 7.8pt;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    margin-top: 0.4mm;
+  }
+  .hex-txt {
+    font-size: 8.3pt;
+    line-height: 1.46;
+    color: #cbd5e1;
+  }
+  .hex-txt strong {
+    color: #ffffff;
+  }
+  .panel-dark code {
+    background: rgba(45, 212, 191, 0.14);
+    color: var(--accent-light);
+  }
+  .note-box-dark {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 2.5px solid var(--accent-light);
+    padding: 3mm 3.5mm;
+    font-size: 8pt;
+    line-height: 1.45;
+    color: #e2e8f0;
+  }
+
+  /* ==================== PANEL 4: INTERIOR DERECHA CON CABECERA DIAGONAL ==================== */
+  .panel-results {
+    padding: 0;
+    background: #ffffff;
+  }
+  .results-header-wrap {
+    position: relative;
+    z-index: 2;
+  }
+  .results-header {
+    background: var(--accent);
+    color: #ffffff;
+    padding: 11mm 9mm 12mm;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9mm), 0 100%);
+  }
+  .results-header .eyebrow {
+    color: #ccfbf1;
+  }
+  .results-header .h2-min {
+    color: #ffffff;
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+    font-size: 13pt;
+  }
+  .results-wedge {
+    position: absolute;
+    bottom: -6mm;
+    left: 0;
+    width: 12mm;
+    height: 11mm;
+    background: var(--dark);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    z-index: 3;
+  }
+  .results-body {
+    padding: 2mm 9mm 11mm;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Matrix image */
+  .matrix-wrap {
+    text-align: center;
+    margin: 2mm 0 3mm;
+  }
+  .matrix-wrap img {
+    width: 100%;
+    max-height: 68mm;
+    object-fit: contain;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 1.5mm;
+    background: #ffffff;
+  }
+  .matrix-cap {
+    font-size: 7.4pt;
+    color: var(--muted);
+    margin-top: 1.5mm;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== HOJA 1: CARA EXTERIOR (Paneles 5 | 6 | 1) ==================== -->
+<div class="sheet">
+
+  <!-- PANEL 5 (Izquierda): Ficha técnica y uso práctico -->
+  <div class="panel">
+    <div class="geo-corner-tr"></div>
+    <div class="geo-corner-tr-dark"></div>
+
+    <div class="panel-content">
+      <div class="eyebrow">Especificaciones</div>
+      <div class="h2-min">Ficha Técnica <span>del Sistema</span></div>
+
+      <table class="min-tbl">
+        <tr><th>Componente</th><th>Detalle</th></tr>
+        <tr><td>Conjunto de datos</td><td><code>digitos.csv</code> (42,000 muestras)</td></tr>
+        <tr><td>División</td><td>75% Entrenamiento / 25% Prueba</td></tr>
+        <tr><td>Modelo</td><td>SVM con Kernel RBF (<code>C=5</code>)</td></tr>
+        <tr><td>Exactitud en prueba</td><td><strong>97.95%</strong> (Train: 99.92%)</td></tr>
+        <tr><td>Portabilidad</td><td>Formato ONNX (<code>modelo_digitos.onnx</code>)</td></tr>
+        <tr><td>Plataforma</td><td>Android Nativo (Kotlin, minSdk 24)</td></tr>
+        <tr><td>Conectividad</td><td>100% Offline (ONNX Runtime)</td></tr>
+      </table>
+
+      <div class="h3-min">Modo de Uso</div>
+      <div class="step-item">
+        <div class="step-idx">01</div>
+        <div class="step-txt">Instala el aplicativo <code>DetectIA.apk</code> en un dispositivo Android sin requerir conexión a internet.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-idx">02</div>
+        <div class="step-txt">Dibuja con el dedo cualquier dígito del 0 al 9 dentro del lienzo táctil.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-idx">03</div>
+        <div class="step-txt">Presiona predecir para visualizar el número detectado, su nivel de confianza y la vista 28×28.</div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      Al ejecutarse localmente en el teléfono, la respuesta ocurre en milisegundos y preserva la privacidad de los datos.
+    </div>
+  </div>
+
+  <!-- PANEL 6 (Centro): Contraportada - Aplicaciones, Conclusiones e Institución -->
+  <div class="panel panel-back">
+    <div class="back-top">
+      <div class="eyebrow">Proyección</div>
+      <div class="h2-min">¿Dónde se <span>Puede Aplicar?</span></div>
+      <ul class="list-min">
+        <li><strong>Resolución de sudokus:</strong> Capturar la fotografía de un tablero, detectar cada dígito por celda y resolver el juego automáticamente.</li>
+        <li><strong>Matrículas vehiculares:</strong> Identificar los dígitos de placas de vehículos a partir de imágenes en controles de acceso.</li>
+        <li><strong>Digitalización de documentos:</strong> Lectura de códigos numéricos en formularios, boletas y actas sin conexión.</li>
+        <li><strong>Educación interactiva:</strong> Práctica de aritmética y caligrafía numérica con retroalimentación inmediata.</li>
+      </ul>
+    </div>
+
+    <div class="back-band">
+      <div class="h3-min">Conclusiones</div>
+      <p class="p-min">
+        La combinación de normalización espacial estilo MNIST (centrado en 20×20 dentro de 28×28), un clasificador SVM con kernel RBF y la ejecución local vía ONNX Runtime permite llevar la Inteligencia Artificial a dispositivos móviles de forma autónoma, precisa y sin dependencia de servidores.
+      </p>
+    </div>
+
+    <div class="back-bottom">
+      <div class="team-min">
+        <div class="team-label">Integrantes</div>
+        <div>Ricra Figueroa Pedro Giovanni</div>
+        <div>Campos Inuma Leonardo Franco</div>
+      </div>
+      <div class="foot-min">
+        <strong>Universidad Nacional de Ucayali</strong><br>
+        Facultad de Ingeniería de Sistemas e Ingeniería Civil<br>
+        Inteligencia Artificial — X Ciclo · Expoferia Ciencia e Innovación<br>
+        Pucallpa, 2026
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 1 (Derecha): Portada Minimalista con corte diagonal -->
+  <div class="panel panel-cover">
+    <div class="cover-upper">
+      <div class="cover-inst">
+        Universidad Nacional de Ucayali<br>
+        Expoferia Ciencia e Innovación
+      </div>
+      <div class="cover-logo-wrap">
+        <img class="cover-logo" src="file:///C:/Users/hikih/Documents/Repositorios/DetectIA/img/logo.png" alt="Logo DetectIA">
+      </div>
+    </div>
+
+    <div class="cover-lower-wrap">
+      <div class="cover-accent-wedge"></div>
+      <div class="cover-lower">
+        <div>
+          <div class="cover-title">Detect<span>IA</span></div>
+          <div class="cover-rule"></div>
+          <div class="cover-sub">
+            Sistema móvil offline para el reconocimiento de dígitos manuscritos mediante Máquinas de Soporte Vectorial (SVM) y ONNX Runtime.
+          </div>
+        </div>
+        <div class="cover-bottom">
+          97.95% DE EXACTITUD · EJECUCIÓN 100% OFFLINE
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== HOJA 2: CARA INTERIOR (Paneles 2 | 3 | 4) ==================== -->
+<div class="sheet">
+
+  <!-- PANEL 2 (Izquierda): Problema, Objetivo y Solución -->
+  <div class="panel">
+    <div class="geo-corner-bl"></div>
+
+    <div class="panel-content">
+      <div class="eyebrow">Contexto</div>
+      <div class="h2-min">Problema <span>y Objetivo</span></div>
+
+      <div class="h3-min">¿Cuál es el problema?</div>
+      <p class="p-min">
+        Los modelos de aprendizaje automático entrenados en escritorio suelen perder precisión cuando reciben trazos reales desde una pantalla táctil, debido a variaciones en el tamaño, grosor y ubicación del dígito. Además, muchas soluciones dependen de conexión a internet para consultar un servidor.
+      </p>
+
+      <div class="h3-min">Objetivo del proyecto</div>
+      <p class="p-min">
+        Desarrollar e implementar un sistema móvil Android 100% offline capaz de detectar y reconocer dígitos manuscritos (del 0 al 9) en tiempo real, manteniendo la exactitud del entrenamiento mediante un preprocesamiento estandarizado.
+      </p>
+
+      <div class="h3-min">La solución propuesta</div>
+      <p class="p-min">
+        DetectIA integra el modelo entrenado directamente dentro del paquete APK usando ONNX Runtime y alinea cada trazo táctil antes de clasificarlo, eliminando la necesidad de servidores externos.
+      </p>
+    </div>
+
+    <div class="note-box">
+      Todo el procesamiento —desde la captura del trazo hasta la predicción final— ocurre dentro del propio teléfono.
+    </div>
+  </div>
+
+  <!-- PANEL 3 (Centro): Arquitectura y Flujo Interno (Panel oscuro con hexágonos) -->
+  <div class="panel panel-dark">
+    <div class="panel-content">
+      <div class="eyebrow">Arquitectura</div>
+      <div class="h2-min">¿Cómo Funciona <span>el Sistema?</span></div>
+
+      <div class="hex-step">
+        <div class="hex-badge">01</div>
+        <div class="hex-txt"><strong>Entrenamiento (Python):</strong> Se normalizan las 42,000 imágenes de <code>digitos.csv</code> al rango [0, 1] y se entrena el clasificador SVM con kernel RBF (<code>C=5</code>).</div>
+      </div>
+      <div class="hex-step">
+        <div class="hex-badge">02</div>
+        <div class="hex-txt"><strong>Exportación Portable (ONNX):</strong> Se convierte el modelo a <code>modelo_digitos.onnx</code> mediante <code>skl2onnx</code> para hacerlo compatible con dispositivos móviles.</div>
+      </div>
+      <div class="hex-step">
+        <div class="hex-badge">03</div>
+        <div class="hex-txt"><strong>Alineación Espacial (Android):</strong> Al dibujar un número, la app detecta su rectángulo mínimo (<em>bounding box</em>), lo escala a 20×20 y lo centra en una matriz de 28×28 píxeles.</div>
+      </div>
+      <div class="hex-step">
+        <div class="hex-badge">04</div>
+        <div class="hex-txt"><strong>Inferencia Local y Confianza:</strong> El motor ONNX Runtime evalúa el vector de 784 características en milisegundos y calcula los porcentajes de probabilidad del Top 3 vía Softmax.</div>
+      </div>
+    </div>
+
+    <div class="note-box-dark">
+      El centrado en 20×20 dentro de 28×28 replica el estándar MNIST y evita confusiones cuando el usuario dibuja cerca de los bordes.
+    </div>
+  </div>
+
+  <!-- PANEL 4 (Derecha): Resultados y Matriz de Confusión -->
+  <div class="panel panel-results">
+    <div class="results-header-wrap">
+      <div class="results-header">
+        <div class="eyebrow">Validación</div>
+        <div class="h2-min">Resultados del Modelo</div>
+      </div>
+      <div class="results-wedge"></div>
+    </div>
+
+    <div class="results-body">
+      <div>
+        <p class="p-min">
+          Al evaluar el clasificador sobre 10,500 muestras de prueba no vistas durante el entrenamiento, el modelo alcanzó una exactitud de <strong>97.95%</strong> (frente a 99.92% en entrenamiento), confirmando una alta capacidad de generalización sin sobreajuste.
+        </p>
+
+        <div class="matrix-wrap">
+          <img src="file:///C:/Users/hikih/Documents/Repositorios/DetectIA/img/matriz_confusion_svm_rbf.png" alt="Matriz de Confusión SVM RBF">
+          <div class="matrix-cap">Matriz de confusión del modelo SVM RBF (97.95% de exactitud).</div>
+        </div>
+      </div>
+
+      <div class="note-box">
+        La diagonal principal concentra los aciertos por cada dígito del 0 al 9, validando el desempeño estable del detector.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

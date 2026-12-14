@@ -230,7 +230,11 @@ class ClasificadorOnnx private constructor(
                 -1L
             }
 
-            if (tamanoRecurso > 0 && archivoModelo.exists() && archivoModelo.length() == tamanoRecurso) {
+            if (archivoModelo.exists() && (
+                    (tamanoRecurso > 0 && archivoModelo.length() == tamanoRecurso) ||
+                    (tamanoRecurso <= 0 && archivoModelo.length() > 0)
+                )
+            ) {
                 return archivoModelo
             }
 
