@@ -1,9 +1,0 @@
-{
-  "id": "svm",
-  "nombre": "SVM Lineal Mejorado",
-  "familia": "SVM Lineal SGD (50 épocas + Data Augmentation)",
-  "accuracy_pct": 87.02,
-  "archivo_modelo": "modelo_svm.joblib",
-  "archivo_metricas": "metricas_svm.json",
-  "normalizado": true
-}
