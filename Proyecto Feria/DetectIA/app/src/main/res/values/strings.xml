@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">DetectIA</string>
+    <string name="titulo_cabecera">DetectIA</string>
+    <string name="subtitulo_cabecera">Reconocimiento de números</string>
+    <string name="descripcion_logo">Logotipo de DetectIA</string>
+    <string name="tema_oscuro">Oscuro</string>
+    <string name="tema_claro">Claro</string>
+    <string name="sugerencia_lienzo">Dibuja un dígito del 0 al 9</string>
+    <string name="boton_limpiar">Limpiar</string>
+    <string name="boton_predecir">Predecir Número</string>
+    <string name="etiqueta_prediccion">Dígito detectado</string>
+    <string name="etiqueta_confianza_inicial">Seguridad: —</string>
+    <string name="formato_confianza">Seguridad: %.1f%%</string>
+    <string name="etiqueta_tiempo_inicial">Tiempo: —</string>
+    <string name="formato_tiempo_ms">Tiempo: %.2f ms</string>
+    <string name="etiqueta_vista_previa">Vista\n28×28</string>
+    <string name="titulo_top3">Top 3 probabilidades</string>
+    <string name="formato_etiqueta_digito">%1$d</string>
+    <string name="formato_fila_top">%1$d°  %2$d</string>
+    <string name="formato_fila_vacia">%1$d°  —</string>
+    <string name="formato_porcentaje_digito">%1$.1f%%</string>
+    <string name="porcentaje_cero">0.0%</string>
+    <string name="mensaje_cargando_modelo">Preparando detector, intenta en unos segundos.</string>
+    <string name="mensaje_error_carga">No se pudo inicializar el detector.</string>
+    <string name="mensaje_lienzo_vacio">Dibuja un número en el lienzo antes de predecir.</string>
+    <string name="mensaje_error_prediccion">No se pudo analizar el dibujo.</string>
+    <string name="guion_vacio">—</string>
+</resources>

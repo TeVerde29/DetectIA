@@ -1,0 +1,9 @@
+<resources>
+    <style name="Base.Theme.DetectIA" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/acento_azul</item>
+        <item name="colorSecondary">@color/acento_azul_secundario</item>
+        <item name="android:windowBackground">@color/fondo_pantalla</item>
+    </style>
+
+    <style name="Theme.DetectIA" parent="Base.Theme.DetectIA" />
+</resources>
