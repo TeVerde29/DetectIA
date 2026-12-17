@@ -1,17 +1,16 @@
-# UNIVERSIDAD NACIONAL DE UCAYALI
-## FACULTAD DE INGENIERÍA DE SISTEMAS E INGENIERÍA CIVIL
-### ESCUELA PROFESIONAL DE INGENIERÍA DE SISTEMAS
+“Año de la Esperanza y el Fortalecimiento de la Democracia”
+# Universidad Nacional de Ucayali
+## Facultad de Ingeniería de Sistemas e Ingeniería Civil
+### Escuela Profesional de Ingeniería de Sistemas
 
 ---
 
-**TRABAJO MONOGRÁFICO**
+# DESARROLLO DE DETECTIA: APLICACIÓN MÓVIL ANDROID PARA EL RECONOCIMIENTO DE DÍGITOS MANUSCRITOS MEDIANTE MÁQUINAS DE VECTORES DE SOPORTE CON KERNEL RBF Y ONNX RUNTIME
 
-# Desarrollo de DetectIA: Aplicación Móvil Android para el Reconocimiento de Dígitos Manuscritos mediante Máquinas de Vectores de Soporte con Kernel RBF y ONNX Runtime
-
-- **Docente:** [Nombre del Docente]
-- **Asignatura:** [Nombre de la Asignatura]
-- **Autor(es):** [Nombre(s) y Apellido(s)]
-- **Ciclo:** [Ciclo]
+- **DOCENTE:** [Nombre del Docente]
+- **CURSO:** Inteligencia Artificial
+- **CICLO:** X
+- **ALUMNOS:** Ricra Figueroa Pedro Giovanni / Campos Inuma Leonardo Franco
 
 **Pucallpa – Perú**  
 **2026**  
