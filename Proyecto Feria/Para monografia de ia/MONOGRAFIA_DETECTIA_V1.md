@@ -1,17 +1,20 @@
 # UNIVERSIDAD NACIONAL DE UCAYALI
-*(Completar/ajustar según corresponda: Facultad, Escuela Profesional y Curso)*
+## FACULTAD DE INGENIERÍA DE SISTEMAS E INGENIERÍA CIVIL
+### ESCUELA PROFESIONAL DE INGENIERÍA DE SISTEMAS
 
 ---
 
-**MONOGRAFÍA**
+**TRABAJO MONOGRÁFICO**
 
 # Desarrollo de DetectIA: Aplicación Móvil Android para el Reconocimiento de Dígitos Manuscritos mediante Máquinas de Vectores de Soporte con Kernel RBF y ONNX Runtime
 
-**Autor(es):** [Nombre(s) y Apellido(s)]  
-**Docente:** [Nombre del Docente]  
-**Asignatura:** [Nombre de la Asignatura]  
-**Ciudad — País:** Pucallpa, Perú  
-**Año:** 2026  
+- **Docente:** [Nombre del Docente]
+- **Asignatura:** [Nombre de la Asignatura]
+- **Autor(es):** [Nombre(s) y Apellido(s)]
+- **Ciclo:** [Ciclo]
+
+**Pucallpa – Perú**  
+**2026**  
 
 *(Página i)*
 
@@ -53,18 +56,17 @@
 - **CAPÍTULO II: DESARROLLO Y ANÁLISIS DEL PROYECTO** ...................... 5
   - 2.1. Entrenamiento del modelo predictivo en Python (SVM-RBF) ........... 5
   - 2.2. Arquitectura e implementación de la aplicación móvil DetectIA ....... 6
-  - 2.3. Análisis comparativo: SVM Lineal frente a SVM con Kernel RBF ...... 7
-- **CAPÍTULO III: RESULTADOS Y VALIDACIÓN** ................................ 8
-  - 3.1. Pruebas de equivalencia ONNX y latencia de inferencia ............. 8
-  - 3.2. Resultados principales y métricas por clase ....................... 8
-- **CONCLUSIONES** ......................................................... 10
-- **RECOMENDACIONES** ...................................................... 10
-- **REFERENCIAS BIBLIOGRÁFICAS** ........................................... 11
-- **ANEXOS** ............................................................... 12
-  - Anexo 1. Flujo de entrenamiento y exportación en Python ................ 12
-  - Anexo 2. Ficha técnica de componentes y fuentes documentales ............. 13
+- **CAPÍTULO III: RESULTADOS Y VALIDACIÓN** ................................ 7
+  - 3.1. Pruebas de equivalencia ONNX y latencia de inferencia ............. 7
+  - 3.2. Resultados principales y métricas por clase ....................... 7
+- **CONCLUSIONES** ......................................................... 9
+- **RECOMENDACIONES** ...................................................... 9
+- **REFERENCIAS BIBLIOGRÁFICAS** ........................................... 10
+- **ANEXOS** ............................................................... 11
+  - Anexo 1. Flujo de entrenamiento y exportación en Python ................ 11
+  - Anexo 2. Ficha técnica de componentes y fuentes documentales ............. 12
 
-> **Nota sobre la numeración:** En el esquema original se repetía la numeración `1.1` tanto en la *Introducción* como en el *Capítulo I*. Para mantener una estructura académica correcta, los subapartados de la *Introducción* se presentan sin numeración jerárquica de capítulo, reservando `1.x`, `2.x` y `3.x` exclusivamente para los Capítulos I, II y III. *(Página iv)*
+*(Página iv)*
 
 ---
 
@@ -72,14 +74,12 @@
 
 **Tablas**
 - **Tabla 1.** Distribución de registros por dígito en el conjunto `digitos.csv` (42,000 muestras).
-- **Tabla 2.** Comparativa técnica entre las variantes SVM Lineal y SVM RBF evaluadas en el proyecto.
-- **Tabla 3.** Métricas de evaluación por dígito (precisión, *recall* y *F1-score*) del modelo SVM-RBF sobre 10,500 muestras de prueba.
-- **Tabla 4.** Inventario de artefactos técnicos y archivos fuente del proyecto DetectIA.
+- **Tabla 2.** Métricas de evaluación por dígito (precisión, *recall* y *F1-score*) del modelo SVM-RBF sobre 10,500 muestras de prueba.
+- **Tabla 3.** Inventario de artefactos técnicos y archivos fuente del proyecto DetectIA.
 
 **Figuras**
 - **Figura 1.** Muestras representativas de los dígitos del 0 al 9 en formato 28×28 píxeles extraídas de `digitos.csv`.
-- **Figura 2.** Comparación de exactitud y cantidad de errores en prueba entre SVM Lineal y SVM RBF (`C = 5`).
-- **Figura 3.** Matriz de confusión del modelo SVM RBF (`C = 5`) sobre las 10,500 muestras de prueba.
+- **Figura 2.** Matriz de confusión del modelo SVM RBF (`C = 5`) sobre las 10,500 muestras de prueba.
 
 *(Página v)*
 
@@ -87,13 +87,13 @@
 
 ## RESUMEN
 
-El presente trabajo monográfico documenta el diseño, entrenamiento e implementación de **DetectIA**, una aplicación móvil para el sistema operativo Android orientada al reconocimiento en tiempo real de dígitos manuscritos del 0 al 9. El modelo predictivo fue desarrollado en lenguaje Python utilizando la librería `scikit-learn` mediante una Máquina de Vectores de Soporte (SVM) con kernel de Función de Base Radial (RBF) y parámetro de regularización $C = 5$, entrenada sobre un conjunto de datos de 42,000 imágenes en escala de grises de 28×28 píxeles (`digitos.csv`), dividido en 75 % para entrenamiento (31,500 muestras) y 25 % para prueba (10,500 muestras). Con el fin de ejecutar la inferencia directamente en el dispositivo móvil sin conexión a internet, el modelo entrenado fue convertido al estándar abierto ONNX mediante `skl2onnx` e integrado en una aplicación nativa en Kotlin empleando `onnxruntime-android`. Asimismo, se implementó un lienzo táctil personalizado y un módulo de preprocesamiento que recorta, escala a 20 píxeles, centra por centro de masa en una matriz de 28×28 y normaliza la intensidad de tinta conforme al estándar MNIST. En la evaluación experimental, el modelo SVM-RBF alcanzó una exactitud de **97.95 %** (10,285 aciertos y 215 errores), superando en 4.84 puntos porcentuales a la versión preliminar con kernel lineal (93.11 %) y logrando una equivalencia del 100 % tras su exportación a ONNX con una latencia promedio de 5.13 ms por muestra en CPU.
+El presente trabajo monográfico documenta el diseño, entrenamiento e implementación de **DetectIA**, una aplicación móvil para el sistema operativo Android orientada al reconocimiento en tiempo real de dígitos manuscritos del 0 al 9. El modelo predictivo fue desarrollado en lenguaje Python utilizando la librería `scikit-learn` mediante una Máquina de Vectores de Soporte (SVM) con kernel de Función de Base Radial (RBF) y parámetro de regularización $C = 5$, entrenada sobre un conjunto de datos de 42,000 imágenes en escala de grises de 28×28 píxeles (`digitos.csv`), dividido en 75 % para entrenamiento (31,500 muestras) y 25 % para prueba (10,500 muestras). Con el fin de ejecutar la inferencia directamente en el dispositivo móvil sin conexión a internet, el modelo entrenado fue convertido al estándar abierto ONNX mediante `skl2onnx` e integrado en una aplicación nativa en Kotlin empleando `onnxruntime-android`. Asimismo, se implementó un lienzo táctil personalizado y un módulo de preprocesamiento que recorta, escala a 20 píxeles, centra por centro de masa en una matriz de 28×28 y normaliza la intensidad de tinta conforme al estándar MNIST. En la evaluación experimental, el modelo SVM-RBF alcanzó una exactitud de **97.95 %** (10,285 aciertos y 215 errores) y un *F1-score* promedio macro de **0.9794**, logrando una equivalencia del 100 % tras su exportación a ONNX con una latencia promedio de 5.13 ms por muestra en CPU.
 
 **Palabras clave:** reconocimiento de dígitos manuscritos, máquina de vectores de soporte, kernel RBF, ONNX Runtime, Android, visión por computadora.
 
 ## ABSTRACT
 
-This monograph documents the design, training, and mobile deployment of **DetectIA**, an Android application for real-time recognition of handwritten digits from 0 to 9. The predictive model was built in Python using `scikit-learn` through a Support Vector Machine (SVM) with a Radial Basis Function (RBF) kernel and regularization parameter $C = 5$, trained on a dataset of 42,000 grayscale 28×28 pixel images (`digitos.csv`), split into 75% training (31,500 samples) and 25% testing (10,500 samples). To perform offline on-device inference, the trained model was exported to the Open Neural Network Exchange (ONNX) format via `skl2onnx` and embedded into a native Kotlin Android application using `onnxruntime-android`. Additionally, a custom touch canvas and an MNIST-compliant preprocessing pipeline were implemented to crop the bounding box, scale to 20 pixels, center by center of mass into a 28×28 grid, and normalize ink intensities. Experimental evaluation showed that the SVM-RBF model achieved **97.95%** test accuracy (10,285 correct predictions and 215 errors), outperforming the preliminary linear-kernel baseline (93.11%) by 4.84 percentage points, while preserving 100% prediction equivalence after ONNX conversion with an average CPU inference latency of 5.13 ms per sample.
+This monograph documents the design, training, and mobile deployment of **DetectIA**, an Android application for real-time recognition of handwritten digits from 0 to 9. The predictive model was built in Python using `scikit-learn` through a Support Vector Machine (SVM) with a Radial Basis Function (RBF) kernel and regularization parameter $C = 5$, trained on a dataset of 42,000 grayscale 28×28 pixel images (`digitos.csv`), split into 75% training (31,500 samples) and 25% testing (10,500 samples). To perform offline on-device inference, the trained model was exported to the Open Neural Network Exchange (ONNX) format via `skl2onnx` and embedded into a native Kotlin Android application using `onnxruntime-android`. Additionally, a custom touch canvas and an MNIST-compliant preprocessing pipeline were implemented to crop the bounding box, scale to 20 pixels, center by center of mass into a 28×28 grid, and normalize ink intensities. Experimental evaluation showed that the SVM-RBF model achieved **97.95%** test accuracy (10,285 correct predictions and 215 errors) and a macro-average F1-score of **0.9794**, while preserving 100% prediction equivalence after ONNX conversion with an average CPU inference latency of 5.13 ms per sample.
 
 **Keywords:** handwritten digit recognition, support vector machine, RBF kernel, ONNX Runtime, Android, computer vision.
 
@@ -114,7 +114,7 @@ El presente proyecto, denominado **DetectIA**, se delimita al reconocimiento de 
 El desarrollo de **DetectIA** se justifica por tres razones principales:
 
 1. **Autonomía y privacidad en el dispositivo (*Edge AI*):** Al empaquetar el modelo predictivo directamente dentro de la aplicación Android, las predicciones se ejecutan sin conexión a internet ni envío de datos a servidores externos, reduciendo la latencia a milisegundos y eliminando costos de infraestructura en la nube.
-2. **Eficacia del kernel RBF frente a separadores lineales:** En datos de imágenes de 784 dimensiones (28×28 píxeles), las fronteras entre dígitos visualmente cercanos (como 4 y 9, o 3 y 8) presentan relaciones no lineales. El uso del kernel RBF permite proyectar implícitamente los píxeles a un espacio de mayor dimensión, elevando sustancialmente la exactitud respecto a un modelo SVM lineal previo.
+2. **Idoneidad del kernel RBF para datos visuales:** En datos de imágenes de 784 dimensiones (28×28 píxeles), las fronteras entre dígitos visualmente cercanos (como 4 y 9, o 3 y 8) presentan relaciones no lineales. El uso del kernel gaussiano RBF permite proyectar implícitamente los píxeles a un espacio de mayor dimensión para modelar con precisión estas fronteras complejas.
 3. **Valor formativo e interoperabilidad:** El proyecto demuestra un ciclo completo de ingeniería de aprendizaje automático (*Machine Learning*), desde el entrenamiento reproducible en Python (`scikit-learn`) hasta la estandarización en ONNX y el preprocesamiento fiel en Kotlin sobre hardware móvil real.
 
 ## Objetivos
@@ -123,7 +123,7 @@ El desarrollo de **DetectIA** se justifica por tres razones principales:
 Desarrollar e implementar un aplicativo móvil Android (**DetectIA**) capaz de reconocer dígitos manuscritos del 0 al 9 dibujados por el usuario, integrando localmente un modelo predictivo entrenado en Python mediante Máquinas de Vectores de Soporte (SVM) con kernel de Función de Base Radial (RBF).
 
 ### Objetivos específicos
-1. Entrenar y evaluar en Python un modelo clasificador SVM con kernel RBF sobre el conjunto de datos de dígitos normalizados (`digitos.csv`), comparando su desempeño frente a una línea base con kernel lineal.
+1. Entrenar y evaluar en Python un modelo clasificador SVM con kernel RBF sobre el conjunto de datos de dígitos normalizados (`digitos.csv`).
 2. Exportar el modelo entrenado al formato interoperable ONNX (`modelo_digitos.onnx`) verificando la preservación exacta de sus predicciones.
 3. Implementar en Android (Kotlin) un lienzo táctil interactivo y un módulo de preprocesamiento compatible con el estándar MNIST (recorte, escalado proporcional, centrado por centro de masa a 28×28 píxeles y normalización `[0, 1]`).
 4. Validar el sistema mediante métricas cuantitativas de exactitud, precisión, *recall*, *F1-score*, matriz de confusión y tiempo de inferencia.
@@ -133,7 +133,7 @@ Desarrollar e implementar un aplicativo móvil Android (**DetectIA**) capaz de r
 El trabajo adopta un enfoque **aplicado y cuantitativo-experimental**, estructurado en cuatro fases secuenciales:
 
 - **Fase 1 — Preparación y partición de datos:** Lectura del archivo `digitos.csv` (42,000 filas × 785 columnas), normalización de intensidades de píxeles del rango `[0, 255]` al intervalo `[0.0, 1.0]` y división estratificada aleatoria en 75 % entrenamiento (31,500 muestras) y 25 % prueba (10,500 muestras) con semilla fija (`random_state=42`).
-- **Fase 2 — Modelado y comparación:** Entrenamiento de `SVC(kernel='rbf', C=5)` en `scikit-learn`, registro del número de vectores de soporte y comparación directa frente al experimento previo con `SVC(kernel='linear')` realizado bajo la misma partición de datos.
+- **Fase 2 — Modelado y entrenamiento:** Entrenamiento y ajuste de `SVC(kernel='rbf', C=5)` en `scikit-learn`, registrando el número de vectores de soporte obtenidos.
 - **Fase 3 — Conversión y despliegue móvil:** Serialización del modelo con `joblib`, conversión a ONNX mediante `skl2onnx` (`FloatTensorType([1, 784])`, `zipmap=False`) e integración en Android (`minSdk = 24`, `targetSdk = 37`, ABI `arm64-v8a`) usando `com.microsoft.onnxruntime:onnxruntime-android:1.32.0`.
 - **Fase 4 — Evaluación:** Medición de exactitud global, matriz de confusión 10×10, reporte por clase, verificación de concordancia 1:1 entre Python y ONNX Runtime y medición del tiempo de inferencia.
 
@@ -217,25 +217,6 @@ La aplicación móvil **DetectIA** (`unu.edu.detectia`) fue desarrollada en leng
 3. **`ClasificadorOnnx.kt` (Inferencia local):** Gestiona una única instancia de `OrtEnvironment` y `OrtSession`. En la carga inicial copia `R.raw.modelo_digitos` al directorio de caché interno de la app para evitar lecturas repetidas desde APK comprimido. Durante la predicción, construye un `OnnxTensor` de forma `[1, 784]`, ejecuta `sesionOnnx.run(...)`, extrae la etiqueta ganadora del primer tensor de salida y transforma las 10 puntuaciones del segundo tensor en porcentajes de confianza del 0 % al 100 % mediante la función **Softmax** numéricamente estable, midiendo además el tiempo de inferencia con `System.nanoTime()`.
 4. **`ActividadPrincipal.kt` (Controlador y UI):** Coordina la carga asíncrona del modelo en un hilo secundario (`Executors.newSingleThreadExecutor()`), habilita el botón *Predecir Número*, muestra el dígito detectado, la seguridad porcentual, la latencia en milisegundos, la vista previa de 28×28 y las barras de progreso del **Top 3 de probabilidades**, además de permitir alternar entre modo claro y oscuro mediante `SharedPreferences`.
 
-## 2.3. Análisis comparativo: SVM Lineal frente a SVM con Kernel RBF
-
-Durante el desarrollo previo del proyecto se evaluó también un modelo base con kernel lineal (`modeloDigitosLinear.py`), exportado a formato JSON (`modelo_linear_android.json`) mediante multiplicación manual de pesos en Android. La Tabla 2 contrasta ambos enfoques implementados en el repositorio bajo la misma partición de datos (`test_size = 0.25`, `random_state = 42`).
-
-| Criterio evaluado | Versión previa: SVM Lineal | Versión final: SVM RBF (`C = 5`) |
-| :--- | :---: | :---: |
-| **Kernel y estrategia** | Lineal (*One-vs-One*) | RBF gaussiano ($\gamma \approx 0.01339$, *One-vs-One*) |
-| **Formato de despliegue** | JSON de pesos (`45 × 784`) | ONNX (`modelo_digitos.onnx`) + ONNX Runtime |
-| **Tamaño del artefacto en Android** | **0.26 MB** (268.6 KB) | **29.19 MB** (30.6 MB) |
-| **Exactitud en prueba (10,500)** | 93.11 % (9,777 aciertos) | **97.95 %** (10,285 aciertos) |
-| **Errores en prueba** | 723 errores | **215 errores** (-70.26 % de reducción) |
-
-*Tabla 2. Comparativa técnica entre las variantes SVM Lineal y SVM RBF evaluadas en el proyecto.*
-
-![Comparativa SVM Lineal vs SVM RBF](figuras/comparativa_linear_vs_rbf.png)  
-*Figura 2. Comparación de exactitud y cantidad de errores en prueba entre SVM Lineal y SVM RBF (`C = 5`).*
-
-El análisis crítico revela un claro compromiso (*trade-off*) entre **capacidad predictiva** y **huella de almacenamiento**: el modelo lineal requería solo 45 vectores de pesos (0.26 MB), pero su frontera hiperplanar no logra separar con suficiente precisión trazos curvos o ambiguos, cometiendo 723 errores. En cambio, el kernel RBF requiere almacenar los 7,715 vectores de soporte dentro del grafo ONNX (29.19 MB), incrementando el tamaño del APK, pero reduce los errores en más de un 70 % y ofrece una experiencia mucho más confiable para el usuario final en pantalla táctil.
-
 ---
 
 # CAPÍTULO III: RESULTADOS Y VALIDACIÓN
@@ -251,7 +232,7 @@ Adicionalmente, el flujo integrado en la interfaz `actividad_principal.xml` perm
 
 ## 3.2. Resultados principales y métricas por clase
 
-Evaluado sobre las **10,500 muestras inéditas de prueba**, el modelo `SVC(kernel='rbf', C=5)` obtuvo una exactitud global de **97.95 %** (10,285 predicciones correctas y 215 errores) y un *F1-score* promedio macro de **0.9794**. La Tabla 3 detalla las métricas desagregadas para cada dígito del 0 al 9.
+Evaluado sobre las **10,500 muestras inéditas de prueba**, el modelo `SVC(kernel='rbf', C=5)` obtuvo una exactitud global de **97.95 %** (10,285 predicciones correctas y 215 errores) y un *F1-score* promedio macro de **0.9794**. La Tabla 2 detalla las métricas desagregadas para cada dígito del 0 al 9.
 
 | Dígito | Precisión | *Recall* (Sensibilidad) | *F1-Score* | Soporte (muestras) |
 | :---: | :---: | :---: | :---: | :---: |
@@ -267,12 +248,12 @@ Evaluado sobre las **10,500 muestras inéditas de prueba**, el modelo `SVC(kerne
 | **9** | 0.9709 | 0.9691 | 0.9700 | 1,034 |
 | **Promedio / Total** | **0.9795** | **0.9794** | **0.9794** | **10,500** |
 
-*Tabla 3. Métricas de evaluación por dígito del modelo SVM-RBF (`C = 5`) sobre el conjunto de prueba.*
+*Tabla 2. Métricas de evaluación por dígito del modelo SVM-RBF (`C = 5`) sobre el conjunto de prueba.*
 
 ![Matriz de confusión SVM RBF](figuras/matriz_confusion_rbf.png)  
-*Figura 3. Matriz de confusión del modelo SVM RBF (`C = 5`) sobre las 10,500 muestras de prueba.*
+*Figura 2. Matriz de confusión del modelo SVM RBF (`C = 5`) sobre las 10,500 muestras de prueba.*
 
-A partir de la matriz de confusión (Figura 3) y la Tabla 3 se desprenden los siguientes hallazgos principales:
+A partir de la matriz de confusión (Figura 2) y la Tabla 2 se desprenden los siguientes hallazgos principales:
 - Los dígitos con mejor desempeño fueron el **0** (*F1* = 0.9893, con solo 5 fallos sobre 1,025 muestras), el **1** (*F1* = 0.9883, 7 fallos sobre 1,146 muestras) y el **6** (*F1* = 0.9842), debido a que sus trazos presentan geometrías cerradas o verticales altamente diferenciables.
 - El dígito con mayor dificultad relativa fue el **9** (*F1* = 0.9700), concentrando sus principales confusiones con el **4** (9 casos de 9 clasificados como 4, y 10 casos de 4 clasificados como 9) y con el **3** (8 casos) y el **7** (10 casos de 7 clasificados como 9), lo cual responde a similitudes caligráficas naturales cuando el lazo superior del 9 queda abierto o su trazo inferior se inclina.
 - También se observó una confusión moderada entre **5** y **6** (9 casos) y entre **3** y **5** (7 casos), consistente con la literatura clásica sobre MNIST sin aumento de datos.
@@ -282,7 +263,7 @@ A partir de la matriz de confusión (Figura 3) y la Tabla 3 se desprenden los si
 # CONCLUSIONES
 
 1. Se desarrolló satisfactoriamente la aplicación móvil Android **DetectIA** integrando un modelo predictivo de dígitos manuscritos (0 al 9) entrenado en Python con Máquinas de Vectores de Soporte (SVM) y kernel de Función de Base Radial (RBF), operando de forma completamente local y sin conexión a internet.
-2. El modelo `SVC(kernel='rbf', C=5)` entrenado con 31,500 muestras alcanzó una **exactitud de 97.95 %** (10,285 aciertos y 215 errores) sobre 10,500 muestras de prueba, superando ampliamente al modelo lineal previo (93.11 %) al reducir en un **70.26 %** los errores de clasificación.
+2. El modelo `SVC(kernel='rbf', C=5)` entrenado con 31,500 muestras alcanzó una **exactitud de 97.95 %** (10,285 aciertos y 215 errores) y un *F1-score* promedio macro de **0.9794** sobre las 10,500 muestras de prueba.
 3. La exportación del modelo mediante `skl2onnx` y su ejecución en `ONNX Runtime` conservaron el **100 % de equivalencia** en las predicciones verificadas, con un tiempo de inferencia promedio de **5.13 ms** por dígito, permitiendo una interacción fluida en tiempo real.
 4. La implementación de un preprocesador compatible con MNIST en Kotlin (`PreprocesadorDigito.kt`) —incluyendo recorte por caja delimitadora, escalado a 20 píxeles, centrado por centro de masa en 28×28 y normalización invariante al tema claro/oscuro— resultó determinante para conectar los trazos táctiles del usuario con el espacio vectorial esperado por el modelo.
 
@@ -290,7 +271,7 @@ A partir de la matriz de confusión (Figura 3) y la Tabla 3 se desprenden los si
 
 # RECOMENDACIONES
 
-1. **Optimización de tamaño y arquitectura:** Explorar técnicas de reducción de vectores de soporte o comparar en futuras versiones con redes neuronales convolucionales compactas (por ejemplo, una CNN ligera cuantizada a INT8 en ONNX), con el propósito de disminuir los 29.19 MB actuales del archivo `.onnx` manteniendo o superando el 97.95 % de exactitud.
+1. **Optimización de tamaño y arquitectura:** Explorar técnicas de reducción de vectores de soporte o arquitecturas compactas (como una CNN ligera cuantizada a INT8 en ONNX), con el propósito de disminuir los 29.19 MB actuales del archivo `.onnx` manteniendo la exactitud alcanzada.
 2. **Aumento de datos (*Data Augmentation*) y búsqueda de hiperparámetros:** Incorporar pequeñas rotaciones, traslaciones y variaciones de grosor sobre las imágenes de entrenamiento, además de una validación cruzada sistemática (*Grid Search*) sobre $C$ y $\gamma$, para mejorar el reconocimiento de trazos inclinados en pantalla táctil, especialmente entre los pares 4–9 y 7–9.
 3. **Pruebas de usabilidad y ampliación funcional:** Realizar pruebas con múltiples usuarios reales sobre distintos dispositivos Android para medir la latencia en hardware móvil de gama media/baja y evaluar la extensión del aplicativo hacia el reconocimiento de números de múltiples cifras mediante segmentación automática de trazos.
 
@@ -358,4 +339,4 @@ with open(ruta_onnx, "wb") as f:
 | `ClasificadorOnnx.kt` | Kotlin / `onnxruntime-android 1.32.0` | Sesión ONNX local, cálculo Softmax y latencia (ms) |
 | `ActividadPrincipal.kt` | Kotlin / Material Design 3 | Interfaz, tema claro/oscuro, vista 28×28 y Top 3 |
 
-*Tabla 4. Inventario de artefactos técnicos y archivos fuente del proyecto DetectIA.*
+*Tabla 3. Inventario de artefactos técnicos y archivos fuente del proyecto DetectIA.*
