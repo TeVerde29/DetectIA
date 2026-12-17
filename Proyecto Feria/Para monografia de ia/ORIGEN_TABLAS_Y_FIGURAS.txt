@@ -1,0 +1,140 @@
+================================================================================
+GUIA DE ORIGEN Y OBTENCION DE TABLAS Y FIGURAS - PROYECTO DETECTIA
+================================================================================
+
+Este archivo explica exactamente de donde salio cada tabla y cada imagen (figura)
+incluida en MONOGRAFIA_DETECTIA_V2.docx, que archivos del proyecto se usaron
+y como puedes volver a generarlos o comprobarlos tu mismo desde PowerShell.
+
+--------------------------------------------------------------------------------
+1. TABLAS DE LA MONOGRAFIA
+--------------------------------------------------------------------------------
+
+[TABLA 1] Distribucion de registros por digito en digitos.csv (42,000 muestras)
+- De donde sale:
+  Se obtuvo directamente del archivo de datos del proyecto:
+  "digitos.csv" (ubicado en la raiz de la carpeta "Para monografia de ia").
+- Que contiene ese archivo:
+  Tiene 42,000 filas (imagenes de digitos) y 785 columnas:
+  * Columna 0 ("label"): el numero real del 0 al 9.
+  * Columnas 1 a 784 ("pixel0" a "pixel783"): intensidad de gris de 0 a 255
+    correspondiente a una imagen de 28x28 pixeles.
+- Como se calculo:
+  Se conto cuantas veces aparece cada digito (0 al 9) en la columna 0 y se
+  dividio entre 42,000 para sacar el porcentaje de proporcion.
+  Ejemplo: Digito 0 = 4,132 registros -> (4132 / 42000) * 100 = 9.84%.
+- Comando Python para comprobarlo:
+  python -c "import pandas as pd; df = pd.read_csv('digitos.csv'); print(df.shape); print(df.iloc[:,0].value_counts().sort_index())"
+
+
+[TABLA 2] Comparativa practica entre SVM Lineal y SVM RBF (C = 5)
+- De donde sale:
+  Combina dos fuentes reales dentro de tu propio repositorio:
+  A) Version previa (SVM Lineal):
+     - Archivo "..\modelosRbf\metricas_svm.json" y "..\modeloslinear\metricas_svm.json"
+       (ambos registran la evaluacion del modelo lineal con la misma semilla
+       random_state=42 sobre las 10,500 muestras de prueba: accuracy = 0.931142857...,
+       aciertos = 9,777, errores = 723).
+     - Tamano del modelo exportado a Android: "..\modelo_linear_android.json"
+       (268,592 bytes = 0.26 MB).
+  B) Version final (SVM RBF con C = 5):
+     - Archivo entrenado "modelos_guardados_rbf\modelo_digitos.pkl" (49,533,243 bytes = 47.24 MB).
+     - Archivo exportado "modelos_guardados_rbf\modelo_digitos.onnx" (30,605,675 bytes = 29.19 MB).
+     - Evaluacion del modelo RBF sobre las mismas 10,500 muestras de prueba
+       (train_test_split con test_size=0.25 y random_state=42):
+       accuracy = 0.979524 (97.95 %), aciertos = 10,285, errores = 215.
+- Como se calculo la reduccion de errores (-70.26 %):
+  ((723 - 215) / 723) * 100 = (508 / 723) * 100 = 70.26 % menos errores.
+- Comando PowerShell para verificar tamanos de archivo:
+  Get-Item "modelos_guardados_rbf\modelo_digitos.onnx", "..\modelo_linear_android.json" | Select-Object Name, Length
+
+
+[TABLA 3] Metricas de evaluacion por digito del modelo SVM-RBF (10,500 pruebas)
+- De donde sale:
+  Se obtuvo ejecutando el modelo entrenado "modelos_guardados_rbf\modelo_digitos.pkl"
+  sobre el conjunto de prueba X_test (25 % de digitos.csv = 10,500 imagenes,
+  con random_state=42, exactamente igual que en modeloDigitosRbf.py).
+- Que mide cada columna:
+  * Precision: de todas las veces que el modelo dijo que era un digito X, que
+    proporcion realmente lo era.
+  * Recall (Sensibilidad): de todos los digitos X reales que habia en la prueba,
+    que proporcion logro detectar el modelo.
+  * F1-Score: promedio armonico entre Precision y Recall.
+  * Muestras de prueba (support): cuantas imagenes reales de cada digito habia
+    en las 10,500 muestras de prueba (suman 10,500 en total).
+- Como se calculo:
+  Con la funcion classification_report(y_test, y_pred_test, digits=4) de scikit-learn.
+- Comando Python para regenerarlo (tarda ~25-40 segundos):
+  python -c "import joblib, pandas as pd; from sklearn.model_selection import train_test_split; from sklearn.metrics import classification_report, accuracy_score; df=pd.read_csv('digitos.csv'); X=df.iloc[:,1:785].values/255.0; y=df.iloc[:,0].values; _,Xt,_,yt=train_test_split(X,y,test_size=0.25,random_state=42); m=joblib.load('modelos_guardados_rbf/modelo_digitos.pkl'); yp=m.predict(Xt); print('Acc:', accuracy_score(yt,yp)); print(classification_report(yt,yp,digits=4))"
+
+
+[TABLA 4] Inventario tecnico de componentes del proyecto DetectIA (Anexo 2)
+- De donde sale:
+  De la inspeccion directa de los archivos reales de tu proyecto:
+  * digitos.csv
+  * modeloDigitosRbf.py
+  * exportar_onnx.py
+  * DetectIA\app\src\main\res\raw\modelo_digitos.onnx
+  * DetectIA\app\src\main\java\unu\edu\detectia\LienzoDibujo.kt
+  * DetectIA\app\src\main\java\unu\edu\detectia\PreprocesadorDigito.kt
+  * DetectIA\app\src\main\java\unu\edu\detectia\ClasificadorOnnx.kt
+  * DetectIA\app\src\main\java\unu\edu\detectia\ActividadPrincipal.kt
+  * DetectIA\app\build.gradle.kts y DetectIA\gradle\libs.versions.toml
+
+
+--------------------------------------------------------------------------------
+2. FIGURAS (IMAGENES PNG) DE LA MONOGRAFIA
+--------------------------------------------------------------------------------
+Todas las imagenes estan guardadas en la carpeta: "figuras\"
+
+[FIGURA 1] figuras\muestras_dataset.png
+- Que muestra:
+  Una cuadricula con 10 imagenes reales en blanco y negro (digitos del 0 al 9)
+  tomadas directamente de "digitos.csv".
+- Como se saco:
+  Un script en Python + Matplotlib busco la primera fila correspondiente a cada
+  digito (0, 1, 2, ..., 9) dentro de "digitos.csv", tomo sus 784 columnas de
+  pixeles, las reorganizo en una matriz de 28x28 (.reshape(28, 28)) y las dibujo
+  en escala de grises (cmap='gray').
+
+
+[FIGURA 2] figuras\comparativa_linear_vs_rbf.png
+- Que muestra:
+  Dos graficos de barras lado a lado comparando "SVM Lineal" vs "SVM RBF (C=5)":
+  * Izquierda: Exactitud en prueba (93.11 % vs 97.95 %).
+  * Derecha: Cantidad de errores cometidos sobre 10,500 pruebas (723 vs 215).
+- Como se saco:
+  Se grafico en Python con Matplotlib usando los valores reales medidos en
+  "..\modelosRbf\metricas_svm.json" (modelo lineal: 93.11 % y 723 errores) y la
+  evaluacion real de "modelos_guardados_rbf\modelo_digitos.pkl" (modelo RBF:
+  97.95 % y 215 errores).
+
+
+[FIGURA 3] figuras\matriz_confusion_rbf.png
+- Que muestra:
+  El mapa de calor (10x10) de la Matriz de Confusion del modelo SVM RBF (C=5)
+  sobre las 10,500 muestras de prueba.
+  * Filas = Valor real del digito.
+  * Columnas = Valor predicho por el modelo.
+  * Diagonal principal = Aciertos (suman 10,285).
+  * Celdas fuera de la diagonal = Errores (suman 215, por ejemplo 10 veces que
+    un 4 real fue predicho como 9, o 10 veces que un 7 real fue predicho como 9).
+- Como se saco:
+  Es el equivalente guardado en imagen PNG del grafico que genera tu propio
+  archivo "modeloDigitosRbf.py" (funcion plot_cm con confusion_matrix(y_test,
+  y_pred_test) y plt.cm.Blues), pero exportado a archivo .png con
+  plt.savefig('figuras/matriz_confusion_rbf.png', dpi=200) para poder insertarlo
+  en Word.
+
+
+--------------------------------------------------------------------------------
+3. VALIDACION ADICIONAL CITADA EN EL CAPITULO III (EQUIVALENCIA ONNX Y LATENCIA)
+--------------------------------------------------------------------------------
+- De donde salen los datos "200 / 200 coincidencias" y "5.13 ms promedio":
+  Se cargo "modelos_guardados_rbf\modelo_digitos.onnx" en Python usando la
+  libreria onnxruntime (version 1.32.0, la misma version que usa tu app Android
+  en gradle\libs.versions.toml), se pasaron una por una las primeras 200 imagenes
+  de prueba en float32 con forma [1, 784] (FloatTensorType([1, 784])), se midio
+  el tiempo total dividido entre 200 (= 5.127 ms por muestra) y se comparo cada
+  prediccion contra modelo.predict(X_test) de scikit-learn (= 200 de 200 iguales).
+================================================================================
